@@ -14,16 +14,17 @@ limitations of each approach and determine the conditions under which each is mo
 
 
 ### 2. Proposed artificial intelligence methods 
-● Rule-based: Implement transparent IF-THEN rules that associate combinations of symptoms with 
-candidate faults. Where multiple rules fire, use predefined priority or scoring rules to produce a 
++ Rule-based: Implement transparent IF-THEN rules that associate combinations of symptoms with candidate faults. Where multiple rules fire, use predefined priority or scoring rules to produce a 
 ranked diagnosis. 
-● Bayesian network: Represent battery, alternator, and starter condition as binary fault variables, 
+
++ Bayesian network: Represent battery, alternator, and starter condition as binary fault variables, 
 with observable nodes for difficulty starting, dim headlights, dashboard charging warning, and a 
 clicking sound when starting. Specify a small directed acyclic graph and conditional probability 
 tables (CPTs). Implement exact inference by enumeration (or variable elimination) to calculate 
 posterior fault probabilities as positive or negative observations are added. Multiple faults may 
 coexist. 
-● Machine Learning Model: A supervised machine learning model, Random Forest Classifier, will 
+
++ Machine Learning Model: A supervised machine learning model, Random Forest Classifier, will 
 be used. It is a robust ensemble learning method that builds numerous decision trees during 
 training and outputs the majority class, making it highly effective at handling complex non-linear 
 patterns while preventing overfitting.
