@@ -28,3 +28,36 @@ coexist.
 be used. It is a robust ensemble learning method that builds numerous decision trees during 
 training and outputs the majority class, making it highly effective at handling complex non-linear 
 patterns while preventing overfitting.
+
+
+# RUN Code
+
+## 1. Set Up and Activating a Python Virtual Environment (`venv`)
+
+### i. Navigate Project Directory
+Open your terminal and move into the root folder of your project:
+```bash
+cd vehicle-fault-diagnosis-agent
+```
+
+### ii. Activate virtual env
+
+```bash
+# Windows
+.venv\Scripts\activate.bat
+
+# macOS / Linux
+source .venv/bin/activate
+```
+
+### iii. To deactivate
+```bash
+deactivate
+```
+
+## 2. Install dependencies
+
+```bash
+pip install --upgrade pip
+pip install -r requirements.txt
+```
