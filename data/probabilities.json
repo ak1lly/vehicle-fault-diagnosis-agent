@@ -1,0 +1,10 @@
+{
+  "note": "ILLUSTRATIVE assumptions only. The original JSON has no case-level frequencies.",
+  "priors": {"battery": 0.10, "alternator": 0.05, "starter": 0.07},
+  "leaks": {"slow_cranking": 0.02, "clicking_when_starting": 0.02, "battery_warning_light": 0.02, "dim_headlights": 0.03, "engine_does_not_crank": 0.02},
+  "edge_strengths": {
+    "battery": {"slow_cranking": 0.90, "clicking_when_starting": 0.60},
+    "alternator": {"battery_warning_light": 0.95, "dim_headlights": 0.80},
+    "starter": {"engine_does_not_crank": 0.95, "clicking_when_starting": 0.85}
+  }
+}
