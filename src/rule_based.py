@@ -1,9 +1,3 @@
-"""Transparent four-system automotive rule-based diagnostic agent.
-
-Rules/decision sequences are educational adaptations of the supplied flowcharts.
-They are NOT validated automotive repair instructions. No probabilities are produced.
-Run: python src/rule_based.py
-"""
 from __future__ import annotations
 
 import argparse
