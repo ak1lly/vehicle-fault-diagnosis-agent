@@ -1,10 +1,3 @@
-"""Four-subsystem automotive fault Bayesian Network (educational simulation).
-
-Fault/symptom structure adapted from the provided diagnostic flowcharts and JSON
-catalogue. Probabilities are ASSUMPTIONS, not estimates from vehicle cases.
-
-Run: python src/bayesian_network.py
-"""
 from __future__ import annotations
 
 import json

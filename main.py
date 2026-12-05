@@ -1,4 +1,3 @@
-"""Shared questionnaire for Bayesian and rule-based automotive diagnosis."""
 from __future__ import annotations
 
 import argparse
