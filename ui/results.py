@@ -67,16 +67,14 @@ def _render_summary(request: DiagnosisRequest, response: DiagnosisResponse) -> N
         width="stretch",
     )
 
-    st.markdown(
-        f"**Probability of each {response.system} fault: Bayesian network vs Random Forest**"
-    )
     st.bar_chart(
         table, x="Fault", y=PROBABILITY_COLUMNS, horizontal=True, stack=False,
         x_label="", y_label="Probability",
     )
     st.caption(
-        f"Random Forest: {response.results['random_forest'].note}. "
-        "Bayesian values use assumed probabilities; rule scores are points, not probabilities."
+        f"*Estimated probabilities of each {response.system} fault based on the reported "
+        "findings - Bayesian network vs Random Forest*",
+        text_alignment="center",
     )
 
     flow = response.flowchart
