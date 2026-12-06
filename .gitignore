@@ -180,3 +180,6 @@ claude/**
 .claude**
 
 notes/
+
+# trained models
+artifacts/
