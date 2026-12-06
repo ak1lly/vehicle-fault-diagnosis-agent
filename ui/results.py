@@ -19,6 +19,11 @@ COLUMN_NAMES = {
 
 PROBABILITY_COLUMNS = [COLUMN_NAMES["bayesian"], COLUMN_NAMES["random_forest"]]
 
+CHART_TITLES = {
+    COLUMN_NAMES["bayesian"]: "Bayesian network: probability of each {system} fault",
+    COLUMN_NAMES["random_forest"]: "Random Forest: probability of each {system} fault",
+}
+
 
 def _humanize(identifier: str) -> str:
     """Turn "brake_fluid_leak" into "Brake fluid leak"."""
@@ -62,7 +67,9 @@ def _render_summary(request: DiagnosisRequest, response: DiagnosisResponse) -> N
         width="stretch",
     )
 
-    st.markdown("**Model comparison**")
+    st.markdown(
+        f"**Probability of each {response.system} fault: Bayesian network vs Random Forest**"
+    )
     st.bar_chart(
         table, x="Fault", y=PROBABILITY_COLUMNS, horizontal=True, stack=False,
         x_label="", y_label="Probability",
@@ -90,7 +97,7 @@ def _render_details(response: DiagnosisResponse) -> None:
 
     with st.expander("See reasoning and model details"):
         for column in PROBABILITY_COLUMNS:
-            st.markdown(f"**{column}**")
+            st.markdown(f"**{CHART_TITLES[column].format(system=response.system)}**")
             st.bar_chart(table, x="Fault", y=column, horizontal=True, x_label="", y_label="Probability")
 
         st.markdown("**Rule explanations**")
