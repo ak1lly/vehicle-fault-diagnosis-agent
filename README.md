@@ -29,58 +29,6 @@ training and outputs the majority class, making it highly effective at handling 
 patterns while preventing overfitting.
 
 
-# Setup
-
-Run every command from the project root.
-
-```bash
-python -m venv .venv
-
-# Windows
-.venv\Scripts\activate
-
-# macOS / Linux
-source .venv/bin/activate
-
-pip install -r requirements.txt
-```
-
-Type `deactivate` to leave the virtual environment.
-
-# Run
-
-| Task | Command |
-|------|---------|
-| Web app | `streamlit run app.py` |
-| Command line diagnosis | `python main.py --domain electrical` |
-| Generate simulated cases | `python main.py --domain brakes --generate 100 --output cases.csv` |
-| Audit the catalogue | `python main.py --validate-dataset` |
-| Tests | `python -m unittest discover tests` |
-
-# Project layout
-
-```
-app.py                  Streamlit entry point
-main.py                 Command line entry point
-ui/                     Streamlit views only (no model logic)
-src/
-  schema.py             Input and output formats, validated when created
-  service.py            What the interfaces call
-  question_bank.py      Reads the question bank
-  catalogue.py          Fault catalogue access
-  paths.py              All file locations
-  models/               bayesian_network.py, rule_based.py, random_forest.py
-data/
-  knowledge/            question_bank.json
-  catalogue/            Source and expanded fault catalogues
-  cases/                Sample cases (electrical only, not used by the app)
-  flowcharts/           Flowchart images
-notebooks/              Experiments, not used by the app
-tests/                  Automated checks
-docs/                   Proposal
-artifacts/              Trained models (generated, not committed)
-```
-
 # How a diagnosis works
 
 ```mermaid
@@ -201,25 +149,90 @@ model has its own questions.
 + `weight`: points the rule-based model adds when the answer is yes.
 + A question that no fault lists (for example `terminals_corroded`) only steers the flowchart.
 
-# Random Forest
+# Random Forest training data
 
-There is one implementation: `src/models/random_forest.py`.
+The forest in the app learns from **2000 simulated cases per vehicle system**. Each case is one
+imaginary vehicle with its answers and its true faults. For electrical (some columns shown):
 
-+ With no saved model, it trains on 2000 cases per system simulated from the Bayesian network,
-  with 25% of observations hidden, and saves the result in `artifacts/random_forest/`.
-+ Delete `artifacts/random_forest/` to retrain, for example after changing the fault links in the
-  question bank. A changed list of questions or faults retrains automatically.
+| Clicking | Dim headlights | Low battery voltage | ... | Battery | Alternator | Starter | Fuse |
+|----------|----------------|---------------------|-----|---------|------------|---------|------|
+| unknown | no | yes | ... | 0 | 1 | 0 | 0 |
+| no | no | no | ... | 0 | 0 | 0 | 0 |
+| yes | yes | yes | ... | 1 | 0 | 0 | 0 |
 
-**For the evaluation report:** simulated cases follow the Bayesian network's own assumptions, so
-results on them favor the Bayesian network and are not independent evidence for the forest.
+The table is an illustration. On the left are the inputs (**X**): one column per question, answered
+yes, no or unknown. On the right are the labels (**y**): one column per fault, 1 if present.
 
-`notebooks/random_forest.ipynb` is a separate experiment that predicts catalogue categories. Its
-model is not interchangeable with the app's model.
+```mermaid
+flowchart LR
+    A["Pick which faults are present"] --> B["Pick symptoms those faults would cause"]
+    B --> C["Hide 25% of the answers"]
+    C --> D["Repeat 2000 times, then train 200 trees"]
+```
 
-# Code conventions
+## Why it is set up this way
 
-+ Interfaces call `src/service.py`; they never train or load models.
-+ Data crossing a boundary uses `src/schema.py`.
-+ Short functions have a one-line docstring; longer ones list Purpose, Args and Returns.
-+ Prefer plain, easy to explain code over clever code.
-+ No emojis or em dashes. UI icons come from `ui/icons.py` (Lucide).
++ **Several faults at once:** this is **multi-label classification**. Multi-class would pick exactly
+  one fault per vehicle. Here each fault gets its own yes or no and its own probability, so a vehicle
+  can have none, one or several. The probabilities therefore do not add up to 100%.
++ **Why simulated:** training needs vehicles with known faults, described by the same questions the
+  app asks. The fault catalogue describes faults, not individual vehicles.
++ **Why hide answers:** users often leave questions Unknown, so the forest has to learn from
+  incomplete cases.
++ **Limitation:** the cases follow the Bayesian network's assumed probabilities, so results on them
+  are not independent evidence of real world accuracy.
+
+The 2000 is a setting (`SIMULATED_CASES`). The trained model is saved in `artifacts/random_forest/`;
+delete that folder to retrain, for example after changing the question bank.
+
+# Setup
+
+Run every command from the project root.
+
+```bash
+python -m venv .venv
+
+# Windows
+.venv\Scripts\activate
+
+# macOS / Linux
+source .venv/bin/activate
+
+pip install -r requirements.txt
+```
+
+Type `deactivate` to leave the virtual environment.
+
+# Run
+
+| Task | Command |
+|------|---------|
+| Web app | `streamlit run app.py` |
+| Command line diagnosis | `python main.py --domain electrical` |
+| Generate simulated cases | `python main.py --domain brakes --generate 100 --output cases.csv` |
+| Audit the catalogue | `python main.py --validate-dataset` |
+| Tests | `python -m unittest discover tests` |
+
+# Project layout
+
+```
+app.py                  Streamlit entry point
+main.py                 Command line entry point
+ui/                     Streamlit views only (no model logic)
+src/
+  schema.py             Input and output formats, validated when created
+  service.py            What the interfaces call
+  question_bank.py      Reads the question bank
+  catalogue.py          Fault catalogue access
+  paths.py              All file locations
+  models/               bayesian_network.py, rule_based.py, random_forest.py
+data/
+  knowledge/            question_bank.json
+  catalogue/            Source and expanded fault catalogues
+  cases/                Sample cases (electrical only, not used by the app)
+  flowcharts/           Flowchart images
+notebooks/              Experiments, not used by the app
+tests/                  Automated checks
+docs/                   Proposal
+artifacts/              Trained models (generated, not committed)
+```
