@@ -1,0 +1,439 @@
+{
+  "systems": {
+    "electrical": {
+      "questions": [
+        {
+          "id": "charging_warning",
+          "text": "Charging warning?",
+          "kind": "symptom",
+          "weight": 1
+        },
+        {
+          "id": "clicking",
+          "text": "Clicking?",
+          "kind": "symptom",
+          "weight": 1
+        },
+        {
+          "id": "dim_headlights",
+          "text": "Dim headlights?",
+          "kind": "symptom",
+          "weight": 1
+        },
+        {
+          "id": "faulty_solenoid",
+          "text": "Faulty solenoid?",
+          "kind": "inspection",
+          "weight": 3
+        },
+        {
+          "id": "low_alternator_output",
+          "text": "Is the alternator output low?",
+          "kind": "inspection",
+          "weight": 3
+        },
+        {
+          "id": "low_battery_voltage",
+          "text": "Is the battery voltage low?",
+          "kind": "inspection",
+          "weight": 3
+        },
+        {
+          "id": "no_crank",
+          "text": "No crank?",
+          "kind": "symptom",
+          "weight": 1
+        },
+        {
+          "id": "slow_cranking",
+          "text": "Slow cranking?",
+          "kind": "symptom",
+          "weight": 1
+        },
+        {
+          "id": "terminals_corroded",
+          "text": "Are the battery terminals corroded?",
+          "kind": "inspection",
+          "weight": 1
+        }
+      ],
+      "faults": {
+        "battery": [
+          "slow_cranking",
+          "clicking",
+          "dim_headlights",
+          "low_battery_voltage"
+        ],
+        "alternator": [
+          "charging_warning",
+          "dim_headlights",
+          "low_battery_voltage",
+          "low_alternator_output"
+        ],
+        "starter": [
+          "clicking",
+          "no_crank",
+          "faulty_solenoid"
+        ],
+        "fuse": [
+          "no_crank"
+        ]
+      },
+      "flowchart": {
+        "start": "terminals_corroded",
+        "steps": {
+          "terminals_corroded": {
+            "yes": {
+              "action": "Clean battery terminals"
+            },
+            "no": {
+              "next": "low_battery_voltage"
+            }
+          },
+          "low_battery_voltage": {
+            "yes": {
+              "action": "Charge or replace battery"
+            },
+            "no": {
+              "next": "low_alternator_output"
+            }
+          },
+          "low_alternator_output": {
+            "yes": {
+              "action": "Check / replace alternator"
+            },
+            "no": {
+              "action": "No further action indicated by this flowchart"
+            }
+          }
+        }
+      }
+    },
+    "brakes": {
+      "questions": [
+        {
+          "id": "abs_warning",
+          "text": "Abs warning?",
+          "kind": "symptom",
+          "weight": 1
+        },
+        {
+          "id": "brake_noise",
+          "text": "Brake noise?",
+          "kind": "symptom",
+          "weight": 1
+        },
+        {
+          "id": "low_brake_fluid",
+          "text": "Is the brake fluid level low?",
+          "kind": "inspection",
+          "weight": 3
+        },
+        {
+          "id": "master_cylinder_test_faulty",
+          "text": "Is the brake master cylinder faulty on inspection?",
+          "kind": "inspection",
+          "weight": 3
+        },
+        {
+          "id": "pedal_pulsation",
+          "text": "Pedal pulsation?",
+          "kind": "symptom",
+          "weight": 1
+        },
+        {
+          "id": "soft_pedal",
+          "text": "Soft pedal?",
+          "kind": "symptom",
+          "weight": 1
+        },
+        {
+          "id": "visible_brake_leak",
+          "text": "Did the brake fluid leak inspection find a leak?",
+          "kind": "inspection",
+          "weight": 1
+        },
+        {
+          "id": "worn_pads_or_rotors",
+          "text": "Are the brake pads or rotors worn?",
+          "kind": "inspection",
+          "weight": 3
+        }
+      ],
+      "faults": {
+        "brake_fluid_leak": [
+          "soft_pedal",
+          "visible_brake_leak",
+          "low_brake_fluid"
+        ],
+        "worn_pads": [
+          "brake_noise",
+          "worn_pads_or_rotors"
+        ],
+        "damaged_rotors": [
+          "brake_noise",
+          "pedal_pulsation",
+          "worn_pads_or_rotors"
+        ],
+        "master_cylinder": [
+          "soft_pedal",
+          "visible_brake_leak",
+          "low_brake_fluid",
+          "master_cylinder_test_faulty"
+        ],
+        "abs_fault": [
+          "abs_warning"
+        ]
+      },
+      "flowchart": {
+        "start": "low_brake_fluid",
+        "steps": {
+          "low_brake_fluid": {
+            "yes": {
+              "action": "Refill brake fluid and investigate cause"
+            },
+            "no": {
+              "next": "visible_brake_leak"
+            }
+          },
+          "visible_brake_leak": {
+            "yes": {
+              "action": "Repair identified brake fluid leak"
+            },
+            "no": {
+              "next": "worn_pads_or_rotors"
+            }
+          },
+          "worn_pads_or_rotors": {
+            "yes": {
+              "action": "Inspect / replace worn brake pads or rotors"
+            },
+            "no": {
+              "next": "master_cylinder_test_faulty"
+            }
+          },
+          "master_cylinder_test_faulty": {
+            "yes": {
+              "action": "Inspect / replace faulty master cylinder"
+            },
+            "no": {
+              "action": "No further action indicated by this flowchart"
+            }
+          }
+        }
+      }
+    },
+    "cooling": {
+      "questions": [
+        {
+          "id": "coolant_leak",
+          "text": "Coolant leak?",
+          "kind": "symptom",
+          "weight": 1
+        },
+        {
+          "id": "engine_overheating",
+          "text": "Engine overheating?",
+          "kind": "symptom",
+          "weight": 1
+        },
+        {
+          "id": "fan_not_operating",
+          "text": "Is the radiator fan not operating?",
+          "kind": "inspection",
+          "weight": 3
+        },
+        {
+          "id": "head_gasket_signs",
+          "text": "Are there indications of head gasket failure?",
+          "kind": "inspection",
+          "weight": 3
+        },
+        {
+          "id": "low_coolant_level",
+          "text": "Is the coolant level low?",
+          "kind": "inspection",
+          "weight": 3
+        },
+        {
+          "id": "radiator_blocked",
+          "text": "Is the radiator blocked or damaged?",
+          "kind": "inspection",
+          "weight": 3
+        },
+        {
+          "id": "thermostat_stuck",
+          "text": "Is the thermostat stuck closed?",
+          "kind": "inspection",
+          "weight": 3
+        }
+      ],
+      "faults": {
+        "coolant_loss": [
+          "engine_overheating",
+          "low_coolant_level",
+          "coolant_leak"
+        ],
+        "fan_fault": [
+          "engine_overheating",
+          "fan_not_operating"
+        ],
+        "thermostat_fault": [
+          "engine_overheating",
+          "thermostat_stuck"
+        ],
+        "radiator_fault": [
+          "engine_overheating",
+          "radiator_blocked"
+        ],
+        "head_gasket_fault": [
+          "engine_overheating",
+          "head_gasket_signs"
+        ]
+      },
+      "flowchart": {
+        "start": "low_coolant_level",
+        "steps": {
+          "low_coolant_level": {
+            "yes": {
+              "action": "Refill coolant and check for leaks"
+            },
+            "no": {
+              "next": "fan_not_operating"
+            }
+          },
+          "fan_not_operating": {
+            "yes": {
+              "action": "Check fan motor, relay and fuse"
+            },
+            "no": {
+              "next": "thermostat_stuck"
+            }
+          },
+          "thermostat_stuck": {
+            "yes": {
+              "action": "Inspect / replace thermostat"
+            },
+            "no": {
+              "next": "radiator_blocked"
+            }
+          },
+          "radiator_blocked": {
+            "yes": {
+              "action": "Clean or replace radiator"
+            },
+            "no": {
+              "next": "head_gasket_signs"
+            }
+          },
+          "head_gasket_signs": {
+            "yes": {
+              "action": "Investigate / repair head gasket failure"
+            },
+            "no": {
+              "action": "No further action indicated by this flowchart"
+            }
+          }
+        }
+      }
+    },
+    "transmission": {
+      "questions": [
+        {
+          "id": "contaminated_fluid_test",
+          "text": "Is the transmission fluid contaminated?",
+          "kind": "inspection",
+          "weight": 3
+        },
+        {
+          "id": "internal_wear_test",
+          "text": "Does inspection show internal transmission wear?",
+          "kind": "inspection",
+          "weight": 3
+        },
+        {
+          "id": "low_transmission_fluid_test",
+          "text": "Is the transmission fluid level low?",
+          "kind": "inspection",
+          "weight": 3
+        },
+        {
+          "id": "noisy_transmission",
+          "text": "Noisy transmission?",
+          "kind": "symptom",
+          "weight": 1
+        },
+        {
+          "id": "shifting_issues",
+          "text": "Shifting issues?",
+          "kind": "symptom",
+          "weight": 1
+        },
+        {
+          "id": "transmission_slipping",
+          "text": "Transmission slipping?",
+          "kind": "symptom",
+          "weight": 1
+        },
+        {
+          "id": "visible_transmission_leak",
+          "text": "Visible transmission leak?",
+          "kind": "symptom",
+          "weight": 1
+        }
+      ],
+      "faults": {
+        "low_transmission_fluid": [
+          "transmission_slipping",
+          "low_transmission_fluid_test"
+        ],
+        "contaminated_fluid": [
+          "transmission_slipping",
+          "contaminated_fluid_test"
+        ],
+        "internal_wear": [
+          "transmission_slipping",
+          "noisy_transmission",
+          "shifting_issues",
+          "internal_wear_test"
+        ],
+        "shift_solenoid": [
+          "shifting_issues"
+        ],
+        "transmission_leak": [
+          "visible_transmission_leak",
+          "low_transmission_fluid_test"
+        ]
+      },
+      "flowchart": {
+        "start": "low_transmission_fluid_test",
+        "steps": {
+          "low_transmission_fluid_test": {
+            "yes": {
+              "action": "Refill transmission fluid and investigate cause"
+            },
+            "no": {
+              "next": "contaminated_fluid_test"
+            }
+          },
+          "contaminated_fluid_test": {
+            "yes": {
+              "action": "Replace transmission fluid and filter"
+            },
+            "no": {
+              "next": "internal_wear_test"
+            }
+          },
+          "internal_wear_test": {
+            "yes": {
+              "action": "Investigate internal wear / repair transmission"
+            },
+            "no": {
+              "action": "No further action indicated by this flowchart"
+            }
+          }
+        }
+      }
+    }
+  }
+}
